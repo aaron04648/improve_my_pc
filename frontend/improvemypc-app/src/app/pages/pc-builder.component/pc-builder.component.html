@@ -1,0 +1,27 @@
+<div class="builder-layout">
+  <h2>3D PC-Konfigurator</h2>
+  <p>Klicke auf das rote Bauteil (GPU) oder das grüne (Mainboard) im rotierenden 3D-Gehäuse.</p>
+
+  <div class="canvas-wrapper">
+    <div #canvasContainer class="canvas-container" (click)="onCanvasClick($event)"></div>
+  </div>
+
+  <div
+    class="dropdown-panel"
+    *ngIf="activeCategory"
+    [style.left.px]="menuPosition.x"
+    [style.top.px]="menuPosition.y"
+    (click)="$event.stopPropagation()"
+  >
+    <h3>{{ activeCategory }} auswählen</h3>
+
+    <select [(ngModel)]="selectedPartId">
+      <option [ngValue]="null">Bitte wählen...</option>
+      <option *ngFor="let part of availableParts" [value]="part.id">
+        {{ part.name }}
+      </option>
+    </select>
+
+    <button (click)="closeMenu()">Schließen</button>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: .                         # GANZES Projekt als Build-Kontext
+      dockerfile: ./Backend/mietmap/Dockerfile
+    container_name: lumap-backend
+    ports:
+      - "8000:8000"
+    command: uvicorn app.main:app --host 0.0.0.0 --reload
+    
+    volumes:
+      - ./Backend/mietmap:/app
+
+  frontend:
+    build: ./Frontend/lumap-frontend
+    ports:
+      - "4200:4200"
+    command: npm start -- --host 0.0.0.0 --port 4200
+    environment:
+      # Falls File-Watcher in Docker zickt (Mac/Windows), Polling erzwingen:
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./Frontend/lumap-frontend/src:/app/src
+      - ./Backend/mietmap/app/frontend_dist:/out/frontend_dist

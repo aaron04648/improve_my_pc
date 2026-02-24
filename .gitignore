@@ -23,10 +23,10 @@ yarn-error.log
 .vscode/*
 # Die Ausnahmen (!) funktionieren im Root evtl. anders,
 # aber das hier ist meistens sicher:
-.vscode/settings.json
-.vscode/tasks.json
-.vscode/launch.json
-.vscode/extensions.json
+frontend/improvemypc-app/.vscode/settings.json
+frontend/improvemypc-app/.vscode/tasks.json
+frontend/improvemypc-app/.vscode/launch.json
+frontend/improvemypc-app/.vscode/extensions.json
 .history/*
 
 # --- Miscellaneous ---
